@@ -39,7 +39,7 @@ hermes:
   replicas: 1
   image:
     repository: ghcr.io/tianfu12345/hermes-agent   # CI 构建产物
-    tag: "1.0.0"
+    tag: "1.0.1"
     pullPolicy: IfNotPresent
   storage:
     size: 20Gi
@@ -68,6 +68,8 @@ hermes:
 
 
 # -------- openviking 外挂记忆（RAG）后端 :1933 --------
+# enabled 时 hermes 的 memory.provider 设为 openviking，同时关闭内置 MEMORY.md/USER.md，
+# 避免两套记忆双写；关闭时恢复 builtin 与内置记忆。
 openviking:
   enabled: true
   replicas: 1

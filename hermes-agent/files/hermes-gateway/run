@@ -18,13 +18,17 @@ sync_env CAMOFOX_URL "${CAMOFOX_URL}"
 sync_env OPENVIKING_ENDPOINT "${OPENVIKING_ENDPOINT}"
 sync_env OPENVIKING_API_KEY "${OPENVIKING_API_KEY}"
 
-# OpenViking 记忆后端开关
+# 记忆后端：openviking 启用时外挂 provider 接管长期记忆，内置 MEMORY.md/USER.md 一并关闭；
+# config.yaml 在持久卷上，两个分支都必须显式写，否则关掉 openviking 后仍沿用上次的值。
 if [ "${OPENVIKING_ENABLED}" = "true" ]; then
-  provider=openviking
+  $HERMES config set memory.provider openviking
+  $HERMES config set memory.memory_enabled false
+  $HERMES config set memory.user_profile_enabled false
 else
-  provider=builtin
+  $HERMES config set memory.provider builtin
+  $HERMES config set memory.memory_enabled true
+  $HERMES config set memory.user_profile_enabled true
 fi
-$HERMES config set memory.provider "$provider"
 
 # webstack 集成：extract 走 crw（Firecrawl 兼容 /v1/scrape），search 走 SearXNG。
 # 每个能力只看自己的 env：注入即启用，未注入则清除旧值，避免残留指向已删除的 Service。

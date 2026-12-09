@@ -2,7 +2,7 @@ apiVersion: v2
 name: hermes-agent
 description: Helm chart for the custom hermes-agent container (gateway API :8080 + sshd :2222, runit/tini multi-process) with an OpenViking RAG memory backend, built on the bjw-s common library
 type: application
-version: 1.0.0
+version: 1.0.1
 appVersion: "v1.0.0"
 keywords:
   - hermes
